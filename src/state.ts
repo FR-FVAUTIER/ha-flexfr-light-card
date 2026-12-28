@@ -3,6 +3,7 @@ export interface Entity {
   state: string;
   attributes: {
     friendly_name?: string;
+    unit_of_measurement?: string;
     supported_color_modes?: string[] | null;
     color_mode?: string | null;
     brightness?: number | null;
@@ -101,4 +102,4 @@ export const read = (e: Entity | undefined, draft: Draft = {}): View => {
 
 /** Opacité de la couche de lumière : une lampe à 1 % reste visible, et le jour l'atténue. */
 export const glow = (v: View, night: boolean): number =>
-  v.status !== "on" ? 0 : (v.dims && v.pct ? 0.22 + 0.0078 * v.pct : 1) * (night ? 1 : 0.7);
+  v.status !== "on" ? 0 : (v.dims && v.pct ? 0.25 + 0.0075 * v.pct : 1) * (night ? 1 : 0.8);
