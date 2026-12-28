@@ -13,9 +13,16 @@ const lines = await Promise.all(
     const p = await b.newPage();
     p.setDefaultTimeout(0);
     p.on("pageerror", (e) => console.error(lamp, e.message));
-    await p.goto(`about:blank#${lamp}`);
-    await p.addScriptTag({ content: js });
-    const r = await p.evaluate(() => window.go());
+    const go = async (view) => {
+      await p.goto("about:blank");
+      await p.goto(`about:blank#${view}-${lamp}`);
+      await p.reload();
+      await p.addScriptTag({ content: js });
+      return p.evaluate(() => window.go());
+    };
+    const r = await go("strip");
+    const o = await go("obj");
+    Object.assign(r, { lamp: o.day, lit: o.light });
     await b.close();
     for (const [k, u] of Object.entries(r)) console.log(lamp, k, Math.round((u.length * 0.75) / 1024), "Ko");
     return `  ${lamp}: ${JSON.stringify(r)},`;
@@ -24,8 +31,8 @@ const lines = await Promise.all(
 writeFileSync(
   "src/images.ts",
   `// Fichier produit par tools/scenes/render.mjs, à ne pas modifier à la main.
-/** Pièce de jour, pièce de nuit, et lumière blanche de la lampe seule. */
-export type Scene = { day: string; night: string; light: string };
+/** Pièce de jour, de nuit et lumière blanche seule ; puis la lampe sur fond transparent, et sa lumière. */
+export type Scene = { day: string; night: string; light: string; lamp: string; lit: string };
 export type Lamp = ${lamps.map((l) => `"${l}"`).join(" | ")};
 export const SCENES: Record<Lamp, Scene> = {
 ${lines.join("\n")}

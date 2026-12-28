@@ -1,10 +1,10 @@
 # HA Flexfr Light Card
 
-Carte lumière illustrée en 3D pour Home Assistant. Chaque lampe éclaire sa pièce, avec sa vraie intensité et sa vraie couleur.
+Carte lumière illustrée en 3D pour Home Assistant. Un bandeau montre la pièce éclairée par la lampe, avec sa vraie intensité et sa vraie couleur. Les réglages s'ouvrent en dessous.
 
 La nuit :
 
-![Quatre cartes de nuit : suspension en rotin, lampadaire violet, suspension de cuisine et lampe de chevet éteinte](docs/nuit.png)
+![Quatre cartes de nuit, dont une suspension en paille avec ses réglages ouverts](docs/nuit.png)
 
 Le jour :
 
@@ -12,14 +12,17 @@ Le jour :
 
 Sur téléphone, en thème sombre :
 
-<img src="docs/telephone.png" alt="Trois cartes sur téléphone" width="320">
+<img src="docs/telephone.png" alt="La carte sur téléphone, réglages ouverts" width="320">
 
 ## Utilisation
 
-- **Toucher la pièce**, ou le bouton rond, allume ou éteint la lampe.
-- **Toucher le nom** ouvre la fiche détaillée de Home Assistant.
-- **Les glissières** règlent l'intensité, la température du blanc et la couleur. Seuls les réglages que l'ampoule sait faire apparaissent.
-- La pièce passe du jour à la nuit avec l'entité `sun.sun` de Home Assistant.
+- **Toucher le bandeau** ouvre ou ferme les réglages.
+- **Toucher la pastille ronde** à gauche allume ou éteint la lampe, même quand la carte est fermée.
+- **Le trait vertical** règle l'intensité. **Plein** met la lampe à 100 % et **Veilleuse** à 5 %, en blanc très chaud si l'ampoule sait le faire.
+- **La température du blanc et les pastilles** changent la couleur. La dernière pastille ouvre une glissière de teinte.
+- **Toucher le grand pourcentage** ouvre la fiche détaillée de Home Assistant.
+- Seuls les réglages que l'ampoule sait faire apparaissent.
+- La pièce passe du jour à la nuit avec l'entité `sun.sun`, et le nom de la pièce vient de la zone de la lampe dans Home Assistant.
 - Une lampe indisponible est affichée en gris, sans aucune valeur.
 
 La carte fonctionne avec toute entité `light`, que l'ampoule soit en Zigbee, en wifi ou en MQTT.
@@ -51,13 +54,19 @@ type: custom:flexfr-light-card
 entity: light.salon_salon
 name: Salon
 lamp: rattan
+power: sensor.salon_puissance
+scenes:
+  - scene.detente
 ```
 
 | Option | Défaut | Rôle |
 |---|---|---|
 | `entity` | obligatoire | La lampe à piloter |
 | `name` | nom dans Home Assistant | Nom affiché |
-| `lamp` | `floor` | Dessin : `floor` (lampadaire de salon), `rattan` (suspension en rotin), `pendant` (suspension de cuisine) ou `bedside` (lampe de chevet) |
+| `lamp` | `floor` | Dessin : `floor` (lampadaire de salon), `rattan` (suspension en rotin du salon), `pendant` (suspension de cuisine) ou `bedside` (lampe de chevet) |
+| `expanded` | `false` | `true` ouvre les réglages au chargement |
+| `power` | aucun | Capteur de puissance, pour afficher les watts |
+| `scenes` | aucune | Scènes de Home Assistant, une par bouton |
 | `animation` | `true` | `false` supprime les transitions |
 
 ## Tests
